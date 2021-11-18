@@ -27,16 +27,3 @@
  (TModel model, [ IDbTransaction txn ])
 - Task\<TModel\> [MergeAsync](https://github.com/adamfoneil/Dapper.Repository/blob/master/Dapper.Repository/Repository.cs#L102)<TModel>
  (TModel model, [ Action<TModel, TModel> onExisting ], [ IDbTransaction txn ])
-
-# Dapper.Repository.Repository [Repository.cs](https://github.com/adamfoneil/Dapper.Repository/blob/master/Dapper.Repository/Repository.cs)
-## Methods
-- Task\<TModel\> [GetAsync](https://github.com/adamfoneil/Dapper.Repository/blob/master/Dapper.Repository/Repository.cs#L30)<TKey>
- (TKey id, [ IDbTransaction txn ])
-- Task\<TModel\> [GetWhereAsync](https://github.com/adamfoneil/Dapper.Repository/blob/master/Dapper.Repository/Repository.cs#L36)
- (object criteria, [ IDbTransaction txn ])
-- Task\<TModel\> [SaveAsync](https://github.com/adamfoneil/Dapper.Repository/blob/master/Dapper.Repository/Repository.cs#L42)<TModel>
- (TModel model, [ IEnumerable<string> columnNames ], [ IDbTransaction txn ])
-- Task [DeleteAsync](https://github.com/adamfoneil/Dapper.Repository/blob/master/Dapper.Repository/Repository.cs#L77)<TModel>
- (TModel model, [ IDbTransaction txn ])
-- Task\<TModel\> [MergeAsync](https://github.com/adamfoneil/Dapper.Repository/blob/master/Dapper.Repository/Repository.cs#L102)<TModel>
- (TModel model, [ Action<TModel, TModel> onExisting ], [ IDbTransaction txn ])
