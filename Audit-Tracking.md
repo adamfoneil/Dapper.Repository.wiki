@@ -4,6 +4,8 @@ My assumption here is you've implemented a data context and repository class in 
 
 I don't have a fully open source example, but I'll share all necessary code snippets to give you enough context to implement your own approach. A complex feature like this with several moving pieces comes with some opinions as to how it should work. I felt this undercut the value of a standalone package. I'd rather share my approach than attempt to prescribe a singular, standard solution.
 
+I created a walkthrough video that shows a real use of this here: [OneDrive](https://1drv.ms/v/s!AvguHRnyJtWMm6E1B8nbMrpgydeipQ?e=1BQh97).
+
 1. Decide how you want to store change history. In my case I have a pair of tables in their own schema `changes.Deletion` and `changes.Update`. These store user and timestamp information along with json blobs containing change data.
 <details>
     <summary>Source</summary>
@@ -245,55 +247,10 @@ public class ChangeTrackingRepository<TModel> : BaseRepository<TModel> where TMo
         }
     }
 
-    public async Task<IEnumerable<ColumnChangeHistory>> QueryChangeHistoryAsync(int rowId)
-    {
-        var history = await new RowChangeHistory<TModel>() { RowId = rowId }.ExecuteAsync(Context.GetConnection);
-
-        var results = history.Select((row, index) => new
-        {                
-            Version = index,
-            Timestamp = row.Timestamp,
-            UserName = row.UserName,
-            Changes = JsonSerializer.Deserialize<Dictionary<string, Diff>>(row.ChangeData)
-        });
-
-        return results.SelectMany(item => item.Changes, (parent, diff) => new ColumnChangeHistory()
-        {
-            Version = parent.Version,
-            Timestamp = parent.Timestamp,
-            UserName = parent.UserName,
-            ColumnName = diff.Key,
-            OldValue = diff.Value.OldValue,
-            NewValue = diff.Value.NewValue
-        }).OrderByDescending(row => row.Version);
-    }
-
-    /// <summary>
-    /// returns the info about the latest change in each column for a given row
-    /// </summary>
-    public async Task<IEnumerable<ColumnChangeHistory>> QueryLatestChangeHistoryAsync(int rowId)
-    {
-        var history = await QueryChangeHistoryAsync(rowId);
-
-        return history
-            .ToLookup(item => item.ColumnName)
-            .Select(colGroup => colGroup.First());
-    }
-
     /// <summary>
     /// was a certain column modified from its last saved value?
     /// </summary>
-    protected bool IsModified(TModel model, Func<TModel, object> accessor) => !(accessor.Invoke(model).Equals(accessor.Invoke(_current)));
-    
-    public class ColumnChangeHistory
-    {
-        public int Version { get; set; }
-        public DateTime Timestamp { get; set; }
-        public string UserName { get; set; }
-        public string ColumnName { get; set; }
-        public object OldValue { get; set; }
-        public object NewValue { get; set; }
-    }
+    protected bool IsModified(TModel model, Func<TModel, object> accessor) => !(accessor.Invoke(model).Equals(accessor.Invoke(_current)));    
 }
 ```
 </details>
