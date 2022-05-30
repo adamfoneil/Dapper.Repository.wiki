@@ -323,4 +323,4 @@ public partial class DataContext : SqlServerContext<UserInfoResult>
 </details>
 
 ---
-5. At this point, it's a matter of using your data context and repository properties in your application.
+5. At this point, it's a matter of using your data context and repository properties in your application. Any save and delete operations against your repositories based on `ChangeTrackingRepository<TModel>` will capture changes in your tables that you created in step 1.
