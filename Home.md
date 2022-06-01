@@ -23,7 +23,7 @@
  (object criteria, [ IDbTransaction txn ])
 - Task\<TModel\> [SaveAsync](https://github.com/adamfoneil/Dapper.Repository/blob/master/Dapper.Repository/Repository.cs#L40)<TModel>
  (TModel model, [ IEnumerable<string> columnNames ], [ IDbTransaction txn ])
-- Task [DeleteAsync](https://github.com/adamfoneil/Dapper.Repository/blob/master/Dapper.Repository/Repository.cs#L75)<TModel>
+- Task [DeleteAsync](https://github.com/adamfoneil/Dapper.Repository/blob/master/Dapper.Repository/Repository.cs#L76)<TModel>
  (TModel model, [ IDbTransaction txn ])
-- Task\<TModel\> [MergeAsync](https://github.com/adamfoneil/Dapper.Repository/blob/master/Dapper.Repository/Repository.cs#L100)<TModel>
+- Task\<TModel\> [MergeAsync](https://github.com/adamfoneil/Dapper.Repository/blob/master/Dapper.Repository/Repository.cs#L104)<TModel>
  (TModel model, [ Action<TModel, TModel> onExisting ], [ IDbTransaction txn ])
