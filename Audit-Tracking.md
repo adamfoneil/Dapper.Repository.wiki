@@ -68,7 +68,7 @@ public class RowUpdate
 </details>
 
 ---
-2. You need something to perform a low-level comparison of any two instances of the same class. I use my own utility class `ObjectComparer`. It converts object properties to a dictionary of `Diff`s.
+2. You need something to perform a low-level comparison of any two instances of a class. I use my own utility class `ObjectComparer`. It converts object properties to a dictionary of `Diff`s.
 
 <details>
     <summary>Source</summary>
