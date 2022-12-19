@@ -1,0 +1,1 @@
+I use the term "shallow auditing" to mean capturing the user name and timestamp on inserted and updated rows, without tracking prior row states.
